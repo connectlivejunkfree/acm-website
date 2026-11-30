@@ -5,8 +5,8 @@ export function ReviewBanner() {
   if (!reviewMode) return null;
   return (
     <div className="review-banner" role="note">
-      Design preview, not the live website. <span className="fact-pending">Underlined</span> claims and
-      labelled photo spaces are waiting for client confirmation.
+      Design preview, not the live website. <span className="fact-pending">Underlined</span> claims, sample photos
+      and representative prices are placeholders for ACM to confirm or replace.
     </div>
   );
 }
