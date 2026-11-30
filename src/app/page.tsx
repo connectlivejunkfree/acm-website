@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { home } from "../../content/pages/home";
 import { Fact, isShown } from "@/components/Fact";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { Photo } from "@/components/Photo";
 import { QuoteForm } from "@/components/QuoteForm";
 import { PriceRange } from "@/components/PriceRange";
 import { ReviewSlot } from "@/components/ReviewSlot";
@@ -20,7 +20,7 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <PhotoSlot label={home.hero.photo} tone="dark" className="hero__photo" />
+        <Photo k={home.hero.photo} className="hero__photo" priority sizes="100vw" />
         <div className="container hero__inner">
           <p className="eyebrow eyebrow--light">
             <Fact k={home.hero.eyebrow.fact as FactKey} field="long" />
@@ -57,7 +57,7 @@ export default function HomePage() {
           <ul className="cards">
             {home.services.items.map((s) => (
               <li key={s.name} className="card">
-                <PhotoSlot label={s.photo} className="card__photo" />
+                <Photo k={s.photo} className="card__photo" sizes="(max-width: 760px) 100vw, 25vw" />
                 <div className="card__body">
                   <h3>{s.name}</h3>
                   <p>{s.body}</p>
@@ -94,7 +94,7 @@ export default function HomePage() {
               See how we install
             </Link>
           </div>
-          <PhotoSlot label={home.why.photo} tone="dark" className="why__photo" />
+          <Photo k={home.why.photo} className="why__photo" />
         </div>
       </section>
 
@@ -108,7 +108,7 @@ export default function HomePage() {
           <ul className="lines">
             {home.lines.items.map((line) => (
               <li key={line.name} className="line">
-                <PhotoSlot label={line.photo} className="line__photo" />
+                <Photo k={line.photo} className="line__photo" sizes="(max-width: 860px) 100vw, 33vw" />
                 <p className="line__brand">
                   <span className="fact-pending" title="Dealer status awaiting client confirmation">
                     {line.brand}
@@ -156,13 +156,16 @@ export default function HomePage() {
                 <h3>{t.name}</h3>
                 <p className="tier__example">{t.example}</p>
                 <p className="tier__label">{home.investment.rangeLabel}</p>
-                <PriceRange from={t.from} to={t.to} placeholder={home.investment.placeholder} />
+                <PriceRange from={t.from} to={t.to} />
               </li>
             ))}
           </ul>
           <div className="investment__foot">
             <div>
-              <p className="investment__basis">{home.investment.basisNote}</p>
+              <p className="investment__basis">
+                {pricing.status !== "confirmed" && <span className="price-label">{pricing.label}</span>}{" "}
+                {pricing.basis} Your quote depends on:
+              </p>
               <ul className="drivers">
                 {pricing.drivers.map((d) => (
                   <li key={d}>{d}</li>
@@ -203,9 +206,9 @@ export default function HomePage() {
             </Link>
           </header>
           <ul className="gallery">
-            {home.projects.items.map((label) => (
-              <li key={label}>
-                <PhotoSlot label={label} />
+            {home.projects.items.map((k) => (
+              <li key={k}>
+                <Photo k={k} className="gallery__photo" sizes="(max-width: 760px) 50vw, 33vw" />
               </li>
             ))}
           </ul>

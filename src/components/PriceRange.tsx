@@ -1,9 +1,9 @@
-type Props = { from: number | null; to: number | null; placeholder: string };
+type Props = { from: number | null; to: number | null; placeholder?: string };
 
-const cad = (n: number) => `$${n.toLocaleString("en-CA")}`;
+export const formatCad = (n: number) => `$${n.toLocaleString("en-CA")}`;
 
-/** A price range from content/pricing.json. Until ACM confirms numbers it shows a labelled placeholder. */
-export function PriceRange({ from, to, placeholder }: Props) {
+/** A price range from content/pricing.json. Blank numbers show a labelled placeholder. */
+export function PriceRange({ from, to, placeholder = "Range to be confirmed by ACM" }: Props) {
   if (from == null) {
     return (
       <span className="price price--pending">
@@ -14,5 +14,5 @@ export function PriceRange({ from, to, placeholder }: Props) {
       </span>
     );
   }
-  return <span className="price">{to ? `${cad(from)} to ${cad(to)}` : `From ${cad(from)}`}</span>;
+  return <span className="price">{to ? `${formatCad(from)} – ${formatCad(to)}` : `From ${formatCad(from)}`}</span>;
 }

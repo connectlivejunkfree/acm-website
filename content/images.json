@@ -1,0 +1,181 @@
+{
+  "_note": "Sample stock photos from Pexels (Pexels License: free for commercial use, no attribution required). Every one is a stand-in until ACM supplies real project photos. Never present these as ACM work.",
+  "items": {
+    "hero-house-dusk": {
+      "src": "/images/stock/hero-house-dusk.jpg",
+      "alt": "Two-storey home at dusk with warm interior lights",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.pexels.com/photo/106399/",
+      "sourceTitle": "House lights turned on",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "entry-double-doors": {
+      "src": "/images/stock/entry-double-doors.jpg",
+      "alt": "Double wood entry doors framed in stone",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.pexels.com/photo/19227220/",
+      "sourceTitle": "Exterior and the entrance of a modern house",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "entry-door-closeup": {
+      "src": "/images/stock/entry-door-closeup.jpg",
+      "alt": "Close-up of a panelled front door with decorative glass",
+      "width": 1600,
+      "height": 2715,
+      "source": "https://www.pexels.com/photo/15208160/",
+      "sourceTitle": "Wooden home door",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "windows-bright-room": {
+      "src": "/images/stock/windows-bright-room.jpg",
+      "alt": "Bright room with arched and double-hung windows",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.pexels.com/photo/5900792/",
+      "sourceTitle": "Glass windows with white wooden frame",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "window-seat": {
+      "src": "/images/stock/window-seat.jpg",
+      "alt": "Window seat in a sunny bay",
+      "width": 1600,
+      "height": 2400,
+      "source": "https://www.pexels.com/photo/15226810/",
+      "sourceTitle": "Bench seat with a bookshelf in a window bay",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "patio-slider": {
+      "src": "/images/stock/patio-slider.jpg",
+      "alt": "Large sliding glass doors opening to a lawn",
+      "width": 1600,
+      "height": 1068,
+      "source": "https://www.pexels.com/photo/7587880/",
+      "sourceTitle": "Modern house exterior",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "basement-window": {
+      "src": "/images/stock/basement-window.jpg",
+      "alt": "Bright finished room with a large window",
+      "width": 1600,
+      "height": 900,
+      "source": "https://www.pexels.com/photo/35419410/",
+      "sourceTitle": "Bright empty room with large window view",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "install-window": {
+      "src": "/images/stock/install-window.jpg",
+      "alt": "Installer fitting a new window frame",
+      "width": 1600,
+      "height": 2397,
+      "source": "https://www.pexels.com/photo/5691551/",
+      "sourceTitle": "Faceless handyman mounting window in new house",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "install-detail": {
+      "src": "/images/stock/install-detail.jpg",
+      "alt": "Close-up of window hardware being fastened",
+      "width": 1600,
+      "height": 2397,
+      "source": "https://www.pexels.com/photo/5768217/",
+      "sourceTitle": "Crop handyman fastening metal hinge on white window",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "install-frame": {
+      "src": "/images/stock/install-frame.jpg",
+      "alt": "Installer checking a window frame",
+      "width": 1600,
+      "height": 2397,
+      "source": "https://www.pexels.com/photo/5691516/",
+      "sourceTitle": "Man installing window in room",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "home-brick-colonial": {
+      "src": "/images/stock/home-brick-colonial.jpg",
+      "alt": "Red-brick two-storey home with white trim",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.pexels.com/photo/4469146/",
+      "sourceTitle": "Residential house",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "home-brick-gable": {
+      "src": "/images/stock/home-brick-gable.jpg",
+      "alt": "Brick home with gabled front",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.pexels.com/photo/5178060/",
+      "sourceTitle": "Brown brick house",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "home-blue-two-storey": {
+      "src": "/images/stock/home-blue-two-storey.jpg",
+      "alt": "Two-storey home with front porch",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.pexels.com/photo/6422929/",
+      "sourceTitle": "House exterior during daytime",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "home-shutters": {
+      "src": "/images/stock/home-shutters.jpg",
+      "alt": "Bungalow with black shutters and a new front door",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.pexels.com/photo/8031882/",
+      "sourceTitle": "Front view of a residential house in the suburbs",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "home-siding": {
+      "src": "/images/stock/home-siding.jpg",
+      "alt": "Two-storey home with shutters and a covered porch",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.pexels.com/photo/4469133/",
+      "sourceTitle": "American suburban family house",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    },
+    "home-gable-glass": {
+      "src": "/images/stock/home-gable-glass.jpg",
+      "alt": "Gable end with tall glass windows and doors",
+      "width": 1600,
+      "height": 900,
+      "source": "https://www.pexels.com/photo/145661/",
+      "sourceTitle": "White 2-storey house",
+      "license": "Pexels License",
+      "status": "sample",
+      "replaceWith": ""
+    }
+  }
+}

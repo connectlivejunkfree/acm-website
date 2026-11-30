@@ -19,6 +19,10 @@ Stack: Next.js (App Router, static pages) + TypeScript, plain CSS with design to
 | Homepage wording | `content/pages/home.ts` |
 | Colours, fonts, spacing | tokens at the top of `src/app/globals.css` |
 | Shared parts (header, footer, mobile bar, form, photo slot, fact) | `src/components/` |
+| Inner pages (windows, doors, egress, pricing, about...) | `content/pages/<page>.ts`, listed in `src/lib/pages.ts` |
+| Prices | `content/pricing.json` |
+| Photos and their status | `content/images.json` |
+| What Aaron must review | `docs/FOR-AARON-REVIEW.md` |
 | Forbidden wording | `scripts/checks/claims-patterns.json` |
 
 ## Content rules (non-negotiable)
@@ -28,6 +32,9 @@ Stack: Next.js (App Router, static pages) + TypeScript, plain CSS with design to
 - Only the client's written confirmation turns a fact to `confirmed`. Record who confirmed and when in `docs/CLIENT-CONFIRMATIONS.md`.
 - `removed` facts render as nothing. Don't leave an empty heading or card behind.
 - Photo spaces use `<PhotoSlot label="..." />` until a real ACM photo exists. Manufacturer photos may be used only as product images, never presented as ACM projects.
+- Prices: `pricing.json` status `representative` means published market ranges, labelled as such on the page and cited; never present them as ACM's prices. Launch needs status `confirmed`.
+- Stock photos: `images.json` status `sample`, tagged "Sample photo" in previews. Launch needs them replaced or approved.
+- In page copy, write claims as `{{fact:key}}` so they come from the facts file.
 - The quote form requests a callback. It never books or confirms an appointment.
 
 ## Checks (run after every change and report the result)

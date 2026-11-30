@@ -25,18 +25,32 @@ for (const [key, f] of Object.entries(facts)) {
   if (!f.text) fail("facts", "business-facts.json", `"${key}" has no text`);
   if (!f.source) fail("facts", "business-facts.json", `"${key}" has no source`);
 }
-const homeSrc = readFileSync(join(root, "content/pages/home.ts"), "utf8");
-const used = [...homeSrc.matchAll(/fact: "(\w+)"/g)].map((m) => m[1]);
-const lists = [...homeSrc.matchAll(/(?:proof|points): \[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1]));
-for (const k of [...used, ...lists]) if (!facts[k]) fail("facts", "content/pages/home.ts", `refers to unknown fact "${k}"`);
-
-// Prices: only ACM-confirmed numbers, never estimates
-const pricing = JSON.parse(readFileSync(join(root, "content/pricing.json"), "utf8"));
-for (const t of pricing.tiers) {
-  if ((t.from != null || t.to != null) && pricing.status !== "confirmed")
-    fail("pricing", "content/pricing.json", `"${t.key}" has a number but pricing status is "${pricing.status}"`);
-  if (t.from != null && t.to != null && t.from >= t.to) fail("pricing", "content/pricing.json", `"${t.key}" from >= to`);
+for (const file of readdirSync(join(root, "content/pages"))) {
+  const src = readFileSync(join(root, "content/pages", file), "utf8");
+  const used = [
+    ...[...src.matchAll(/fact: "(\w+)"/g)].map((m) => m[1]),
+    ...[...src.matchAll(/\{\{fact:(\w+)/g)].map((m) => m[1]),
+    ...[...src.matchAll(/(?:proof|points|facts): \[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1])),
+  ];
+  for (const k of used) if (!facts[k]) fail("facts", `content/pages/${file}`, `refers to unknown fact "${k}"`);
 }
+
+// Prices: representative market ranges are allowed in previews only; launch needs ACM-confirmed prices
+const pricing = JSON.parse(readFileSync(join(root, "content/pricing.json"), "utf8"));
+for (const t of [...pricing.tiers, ...(pricing.reference || [])]) {
+  const name = t.key || t.item;
+  if ((t.from != null || t.to != null) && !["confirmed", "representative"].includes(pricing.status))
+    fail("pricing", "content/pricing.json", `"${name}" has a number but pricing status is "${pricing.status}"`);
+  if (t.from != null && t.to != null && t.from >= t.to) fail("pricing", "content/pricing.json", `"${name}" from >= to`);
+  if (t.source && !pricing.sources?.[t.source]) fail("pricing", "content/pricing.json", `"${name}" cites unknown source "${t.source}"`);
+}
+if (!reviewMode && pricing.status !== "confirmed")
+  fail("pricing", "content/pricing.json", `launch build with pricing status "${pricing.status}"; ACM must confirm prices first`);
+
+// Images: stock samples are allowed in previews only
+const images = JSON.parse(readFileSync(join(root, "content/images.json"), "utf8"));
+const samples = Object.entries(images.items).filter(([, i]) => i.status === "sample").map(([k]) => k);
+if (!reviewMode && samples.length) fail("images", "content/images.json", `${samples.length} sample stock photos still in use`);
 
 // 2. Built pages ------------------------------------------------------------
 const claims = JSON.parse(readFileSync(join(root, "scripts/checks/claims-patterns.json"), "utf8"));

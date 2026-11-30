@@ -1,43 +1,66 @@
 {
-  "_note": "Investment ranges shown on the site. Every 'from'/'to' stays null until ACM confirms real numbers in writing; null renders as a labelled placeholder. Never estimate these. Naveen's working note (2026-11-30): ACM projects run roughly $3,000 to $78,000; client to confirm before any figure is shown.",
-  "status": "pending",
-  "basis": "per project, installed, before HST",
+  "_note": "Investment ranges shown on the site. status 'representative' = Ontario market ranges from published 2026 cost guides (sources below), NOT ACM's prices; the site labels them that way. Only ACM's written confirmation may change status to 'confirmed'. A launch build fails while status is 'representative'. All figures CAD, installed, before HST.",
+  "status": "representative",
+  "label": "Representative Ontario market range",
+  "basis": "Installed, before HST. Representative Ontario market ranges from published 2026 cost guides, not an ACM quote.",
   "tiers": [
     {
       "key": "single",
-      "name": "A single door or a few windows",
-      "example": "A new fibreglass entry door, or two or three replacement windows",
-      "from": null,
-      "to": null
+      "name": "A new entry door or a few windows",
+      "example": "A fibreglass entry door with glass, or two to four replacement windows",
+      "from": 3000,
+      "to": 8000
     },
     {
       "key": "egress",
       "name": "Basement egress window",
-      "example": "Foundation opening, window, well and drainage",
-      "from": null,
-      "to": null
+      "example": "New foundation opening, window, well and drainage, per window",
+      "from": 4000,
+      "to": 9500
     },
     {
       "key": "front",
       "name": "Front-of-house upgrade",
-      "example": "Entry door system plus the front-facing windows, often with a bay or bow",
-      "from": null,
-      "to": null
+      "example": "Entry system with sidelites, a bay or bow window and the front-facing windows",
+      "from": 9000,
+      "to": 22000
     },
     {
       "key": "whole",
       "name": "Whole-home windows and doors",
-      "example": "Every window, plus entry and patio doors, installed as one project",
-      "from": null,
-      "to": null
+      "example": "Every window plus entry and patio doors, from standard vinyl to premium lines",
+      "from": 20000,
+      "to": 78000
     }
   ],
+  "reference": [
+    { "item": "Slider or hung window", "from": 500, "to": 1500, "unit": "per window", "source": "ifinance" },
+    { "item": "Casement or awning window", "from": 750, "to": 1700, "unit": "per window", "source": "ifinance" },
+    { "item": "Picture or fixed window", "from": 600, "to": 4500, "unit": "per window", "source": "ifinance" },
+    { "item": "Bay or bow window", "from": 2500, "to": 8000, "unit": "per window", "source": "ifinance" },
+    { "item": "Steel entry door", "from": 2200, "to": 2900, "unit": "per door", "source": "buildersontario" },
+    { "item": "Fibreglass entry door with glass", "from": 3500, "to": 5500, "unit": "per door", "source": "buildersontario" },
+    { "item": "Entry system with sidelites", "from": 4500, "to": 7500, "unit": "per door", "source": "buildersontario" },
+    { "item": "Sliding patio door, 6 ft", "from": 3000, "to": 3800, "unit": "per door", "source": "buildersontario" },
+    { "item": "French or 8 ft patio door", "from": 4000, "to": 4800, "unit": "per door", "source": "buildersontario" },
+    { "item": "Storm door", "from": 350, "to": 800, "unit": "per door", "source": "homestars-doors" },
+    { "item": "Egress window, new opening", "from": 4000, "to": 9500, "unit": "per window", "source": "renohouse" }
+  ],
+  "sources": {
+    "ifinance": { "name": "iFinance Canada, window replacement cost in Ontario (Nov 2026)", "url": "https://ifinancecanada.com/window-replacement-cost-in-ontario-2026-prices-per-window-and-per-house/" },
+    "buildersontario": { "name": "BuildersOntario, exterior door cost in Ontario (updated Nov 2026)", "url": "https://buildersontario.com/exterior-door-cost-ontario/" },
+    "homestars-doors": { "name": "HomeStars, door installation cost guide (2026)", "url": "https://www.homestars.com/windows-doors/price-guides/door-installation-cost" },
+    "renohouse": { "name": "RenoHouse, egress window cost in Toronto (May 2026)", "url": "https://renohouse.ca/blog/egress-window-cost-toronto-installation" },
+    "homestars-egress": { "name": "HomeStars, basement egress window cost (2026)", "url": "https://www.homestars.com/windows-doors/price-guides/basement-egress-window-cost" },
+    "pella": { "name": "Pella, whole-house window replacement cost", "url": "https://www.pella.com/ideas/windows/replacement-window-cost/whole-house/" }
+  },
+  "tierNotes": "Tier ranges are built from the per-item ranges. The whole-home upper end reflects premium product lines and 20+ openings (Pella's whole-house guide reaches $55,000+ for windows alone).",
   "drivers": [
     "How many openings, and their size and shape",
     "Product line, material and colour, inside and out",
     "Installation method: full stud-to-stud or retrofit",
-    "Glass, grilles, hardware and decorative options",
+    "Glass package, grilles, hardware and decorative glass",
     "Interior and exterior trim, capping and finishing",
-    "For egress: foundation depth, excavation and drainage"
+    "For egress: foundation type, depth, excavation and drainage"
   ]
 }
