@@ -1,0 +1,10 @@
+# Decisions
+
+Newest first. Each entry: date, decision, who approved, why.
+
+| Date | Decision | Approved by | Why |
+| --- | --- | --- | --- |
+| 2026-11-30 | Start M0 + M1: repository foundation and homepage preview in the Heritage Craft direction, all claims pending | Naveen | Needs nothing from the client; becomes the pitch asset |
+| 2026-11-28 | Stack: static Next.js + TypeScript on Vercel, content files, email-only quote form, no database or CMS at launch | Recommended in research, approved with M0 + M1 | Lowest maintenance with full design and SEO control; revisit a git-based CMS at M4 |
+| 2026-11-28 | Visual direction: Heritage Craft (forest green, warm paper, brass; serif headings) | Naveen | Fits a family installer since 1983 and stands apart from GTA manufacturers' promo style |
+| 2026-11-28 | Positioning: Durham's accountable family installer, competing on install quality and no-pressure service, not discounts | Recommended, pending client input | Based on the current site's own claims |

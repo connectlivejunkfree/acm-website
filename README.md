@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ACM Doors & Windows website
 
-## Getting Started
+The new website for ACM Doors & Windows (Oshawa, Durham Region). Built with Next.js and meant to be hosted on Vercel. All text, contact details and business claims are plain files in the `content/` folder, so they can be changed without touching the code.
 
-First, run the development server:
+> **Status:** milestone 1 preview (homepage, design system, header, footer). Not launched. The client's current Wix site is live and has not been touched. Every business claim is still **pending** client confirmation and shows with a dotted underline in the preview.
+
+## 1. One-time setup
+
+You need **Node.js 22 LTS** (https://nodejs.org) and **Git**. Then, in Terminal, inside this folder:
+
+```bash
+npm install
+```
+
+## 2. See the website on your computer
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Press `Ctrl + C` to stop.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 3. Check before publishing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run check
+```
 
-## Learn More
+It runs a type check, lint, a full build and the content checks. It must end with **All checks pass, 0 failing.**
 
-To learn more about Next.js, take a look at the following resources:
+| Check | What it catches |
+| --- | --- |
+| claims | Wording we may not use yet: "best", percentages, savings, warranty lengths, guarantees, ENERGY STAR, financing, discounts, review counts, star ratings, permits, 24/7 |
+| phone | Any phone link that isn't `tel:+1` and ten digits (the old site has broken ones) |
+| structure | Missing or duplicate page heading, empty headings, unfilled text |
+| indexing | A preview that Google could index, or a launch build that Google can't |
+| photos and facts | Photo placeholders or unconfirmed claims left in a launch build |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 4. Where to change things
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| I want to change… | Open |
+| --- | --- |
+| A business claim (since 1983, North Star dealer, BBB, WSIB, install method…) | `content/business-facts.json` |
+| Phone, email, address, hours, towns | `content/site.json` |
+| Menu or footer links | `content/navigation.json` |
+| Testimonials | `content/reviews.json` |
+| Homepage wording | `content/pages/home.ts` |
+| Colours, fonts, spacing | top of `src/app/globals.css` |
 
-## Deploy on Vercel
+Claims have a `status`: **pending** (from the old site, waiting for the client), **confirmed** (client approved in writing) or **removed** (never shown). Only change a claim to confirmed after the client confirms it in writing, and note it in `docs/CLIENT-CONFIRMATIONS.md`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 5. Working with an AI coding agent
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Claude Code reads `CLAUDE.md`, Codex reads `AGENTS.md`, Gemini CLI reads `GEMINI.md`. All three point to one shared rules file, `docs/PROJECT-RULES.md`, so every agent follows the same rules. Ask in plain words, for example:
+
+- "The client confirmed BBB A+ in writing today. Mark it confirmed."
+- "Change the hero headline to …, then run the checks and show me phone and desktop screenshots."
+
+## 6. Publishing (once GitHub and Vercel are connected)
+
+Every push to a branch makes a private Vercel preview. Nothing becomes the public website until the client approves launch and the domain is pointed to Vercel (`docs/PLAN.md`, milestone 5). To undo a bad publish: Vercel → Deployments → previous deployment → Instant Rollback.
+
+## 7. Documents
+
+| File | What it's for |
+| --- | --- |
+| `docs/PLAN.md` | Research summary, milestones and approval gates |
+| `docs/DECISIONS.md` | Decisions made and why |
+| `docs/CLIENT-CONFIRMATIONS.md` | What the client still has to confirm, and what they have confirmed |
+| `docs/PROJECT-RULES.md` | Rules for every coding agent |

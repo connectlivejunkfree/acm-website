@@ -1,0 +1,97 @@
+// Automatic checks on the built pages. Run after `npm run build`:
+//   npm run check:content
+// Every check prints the page and the problem. Exit code 1 means fix before publishing.
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const appDir = join(root, ".next/server/app");
+const reviewMode = process.env.NEXT_PUBLIC_REVIEW_MODE !== "false";
+const failures = [];
+const notes = [];
+const fail = (check, page, msg) => failures.push(`[${check}] ${page}: ${msg}`);
+
+if (!existsSync(appDir)) {
+  console.error("No build found. Run `npm run build` first.");
+  process.exit(1);
+}
+
+// 1. Content files are consistent -------------------------------------------
+const facts = JSON.parse(readFileSync(join(root, "content/business-facts.json"), "utf8"));
+const statuses = new Set(["confirmed", "pending", "removed"]);
+for (const [key, f] of Object.entries(facts)) {
+  if (key.startsWith("_")) continue;
+  if (!statuses.has(f.status)) fail("facts", "business-facts.json", `"${key}" has status "${f.status}"`);
+  if (!f.text) fail("facts", "business-facts.json", `"${key}" has no text`);
+  if (!f.source) fail("facts", "business-facts.json", `"${key}" has no source`);
+}
+const homeSrc = readFileSync(join(root, "content/pages/home.ts"), "utf8");
+const used = [...homeSrc.matchAll(/fact: "(\w+)"/g)].map((m) => m[1]);
+const lists = [...homeSrc.matchAll(/(?:proof|points): \[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1]));
+for (const k of [...used, ...lists]) if (!facts[k]) fail("facts", "content/pages/home.ts", `refers to unknown fact "${k}"`);
+
+// 2. Built pages ------------------------------------------------------------
+const claims = JSON.parse(readFileSync(join(root, "scripts/checks/claims-patterns.json"), "utf8"));
+const pages = readdirSync(appDir).filter((f) => f.endsWith(".html") && !f.startsWith("_") && !f.startsWith("["));
+let photoSlots = 0;
+
+const visibleText = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#x27;|&rsquo;|&#39;/g, "'")
+    .replace(/\s+/g, " ");
+
+for (const file of pages) {
+  const page = "/" + file.replace(/\.html$/, "").replace(/^index$/, "");
+  const html = readFileSync(join(appDir, file), "utf8");
+  const text = visibleText(html);
+
+  // claims
+  for (const rule of claims.forbidden) {
+    for (const m of text.matchAll(new RegExp(rule.pattern, "gi"))) {
+      const allowed = claims.allow.some((a) => a.id === rule.id && text.slice(m.index - 40, m.index + 60).includes(a.text));
+      if (!allowed) fail("claims", page, `${rule.why}: "...${text.slice(Math.max(0, m.index - 30), m.index + 40).trim()}..."`);
+    }
+  }
+
+  // phone links must be tel:+1 and ten digits
+  for (const m of html.matchAll(/href="tel:([^"]*)"/g)) {
+    if (!/^\+1\d{10}$/.test(m[1])) fail("phone", page, `bad tel link "tel:${m[1]}"`);
+  }
+
+  // exactly one h1, no empty headings
+  const h1s = html.match(/<h1[\s>]/g) || [];
+  if (h1s.length !== 1) fail("structure", page, `${h1s.length} h1 headings (need exactly 1)`);
+  for (const m of html.matchAll(/<(h[1-3])[^>]*>([\s\S]*?)<\/\1>/g)) {
+    if (!visibleText(m[2]).trim()) fail("structure", page, `empty <${m[1]}>`);
+  }
+  if (/\{\{|undefined|\[object Object\]/.test(text)) fail("structure", page, "unfilled placeholder or undefined value in text");
+
+  // every page has a title and a description-or-is-a-placeholder
+  if (!/<title>[^<]+<\/title>/.test(html)) fail("seo", page, "no <title>");
+
+  // preview builds must never be indexable; launch builds must be indexable
+  const noindex = /<meta name="robots" content="noindex/.test(html);
+  if (reviewMode && !noindex) fail("indexing", page, "preview page is missing noindex");
+  if (!reviewMode && noindex) fail("indexing", page, "launch build is still noindex");
+
+  // photo placeholders are fine in preview, never at launch
+  const slots = (html.match(/class="photo-slot /g) || []).length;
+  photoSlots += slots;
+  if (!reviewMode && slots) fail("photos", page, `${slots} photo placeholders left`);
+  if (!reviewMode && /class="fact-pending"/.test(html)) fail("facts", page, "pending-claim marker in a launch build");
+}
+
+// 3. Report -------------------------------------------------------------------
+const pendingFacts = Object.entries(facts).filter(([k, f]) => !k.startsWith("_") && f.status === "pending").length;
+notes.push(`${pages.length} pages checked; ${pendingFacts} facts still pending client confirmation; ${photoSlots} photo placeholders.`);
+for (const n of notes) console.log(n);
+if (failures.length) {
+  console.log(`\n${failures.length} failing:`);
+  for (const f of failures) console.log("  " + f);
+  process.exit(1);
+}
+console.log("All checks pass, 0 failing.");

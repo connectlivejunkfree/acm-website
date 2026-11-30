@@ -1,0 +1,8 @@
+{
+  "_note": "Short excerpts from testimonials already published on the current site. status pending = client must confirm permission to keep names. Do not add reviews that are not real and sourced.",
+  "items": [
+    { "quote": "Excellent products, service, and prices.", "name": "Paul Hapon", "place": "", "source": "acmdoorsandwindows.com/testimonials", "status": "pending" },
+    { "quote": "Your work ethics are pristine and so professional.", "name": "Dianne & Ted Houghton", "place": "", "source": "acmdoorsandwindows.com/testimonials", "status": "pending" },
+    { "quote": "We highly recommend ACM Doors & Windows!", "name": "Gerry & Barb Marshall", "place": "Whitby", "source": "acmdoorsandwindows.com/testimonials", "status": "pending" }
+  ]
+}

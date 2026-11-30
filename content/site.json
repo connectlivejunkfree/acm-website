@@ -1,0 +1,19 @@
+{
+  "_note": "Contact details used across the site. Change them here only. 'status' fields follow the same rules as business-facts.json.",
+  "name": { "text": "ACM Doors & Windows", "status": "pending", "note": "Site uses four different names. Client to choose one." },
+  "shortName": "ACM",
+  "phone": { "display": "(905) 433-2323", "tel": "+19054332323", "status": "confirmed-public", "note": "Shown on the current site; confirm it is still the main line." },
+  "email": { "text": "sales@prowindowsdoors.com", "status": "pending", "note": "Different domain from the website. Client to confirm." },
+  "showroom": {
+    "street": "494 King St. E",
+    "city": "Oshawa",
+    "region": "ON",
+    "postal": "L1G 1C6",
+    "status": "pending",
+    "note": "Current site also lists 205 Simcoe St S (Oshawa) and a North York address. Client to confirm which is public."
+  },
+  "hours": { "text": "Monday to Friday, 8 am to 6 pm", "status": "pending", "note": "From the current contact page." },
+  "towns": ["Oshawa", "Whitby", "Courtice", "Bowmanville", "Clarington"],
+  "townsStatus": "pending",
+  "siteUrl": "https://www.acmdoorsandwindows.com"
+}

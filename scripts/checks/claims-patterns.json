@@ -1,0 +1,18 @@
+{
+  "_note": "Wording the site must never use unless the client has confirmed it in writing. To allow a match, add it to 'allow' with a written reason.",
+  "forbidden": [
+    { "id": "superlative", "pattern": "\\b(best|#1|number one|leading|top[- ]rated)\\b", "why": "Unprovable superlative" },
+    { "id": "energy-savings", "pattern": "\\b(save|saving|savings|cut|reduce)[^.]{0,40}(\\d+ ?%|\\$\\d+)", "why": "Energy or money savings figure" },
+    { "id": "percent", "pattern": "\\d+ ?%", "why": "Any percentage needs a source" },
+    { "id": "warranty-term", "pattern": "\\b(lifetime|\\d+[- ]year)[^.]{0,20}(warranty|guarantee)", "why": "Warranty length not confirmed" },
+    { "id": "guarantee", "pattern": "\\bguarantee[ds]?\\b", "why": "No guarantees until confirmed" },
+    { "id": "energy-star", "pattern": "energy ?star", "why": "Product rating not confirmed" },
+    { "id": "financing", "pattern": "\\b(financing|no interest|no payment|0% )", "why": "No financing offered on record" },
+    { "id": "discount", "pattern": "\\b(\\d+ ?% off|discount|sale ends|limited time)\\b", "why": "No promotions on record" },
+    { "id": "review-count", "pattern": "\\b\\d[\\d,]*\\+? (reviews|happy customers|installations|homes)\\b", "why": "Counts need a live source" },
+    { "id": "star-rating", "pattern": "\\b\\d(\\.\\d)? ?(stars?|/ ?5)\\b", "why": "Ratings need a live source" },
+    { "id": "permits", "pattern": "\\bpermits? (handled|included|taken care)", "why": "Permit handling not confirmed" },
+    { "id": "emergency", "pattern": "\\b(24/7|emergency|same[- ]day)\\b", "why": "Service level not confirmed" }
+  ],
+  "allow": []
+}

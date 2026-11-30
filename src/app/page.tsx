@@ -1,69 +1,189 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { home } from "../../content/pages/home";
+import { Fact, isShown } from "@/components/Fact";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import { QuoteForm } from "@/components/QuoteForm";
+import { reviews, site, type FactKey } from "@/lib/content";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: { absolute: `${home.meta.title} | ${site.name.text}` },
+  description: home.meta.description,
+};
+
+export default function HomePage() {
+  const proof = (home.proof as FactKey[]).filter(isShown);
+  const why = (home.why.points as FactKey[]).filter(isShown);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="hero">
+        <PhotoSlot label={home.hero.photo} tone="dark" className="hero__photo" />
+        <div className="container hero__inner">
+          <p className="eyebrow eyebrow--light">
+            <Fact k={home.hero.eyebrow.fact as FactKey} field="long" />
           </p>
+          <h1 className="hero__title">{home.hero.title}</h1>
+          <p className="hero__body">{home.hero.body}</p>
+          <div className="hero__actions">
+            <Link className="btn btn--brass" href="#estimate">
+              {home.hero.primary}
+            </Link>
+            <a className="btn btn--ghost-light" href={`tel:${site.phone.tel}`}>
+              Call {site.phone.display}
+            </a>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="proof" aria-label="Credentials">
+        <ul className="container proof__list">
+          {proof.map((k) => (
+            <li key={k}>
+              <Fact k={k} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <header className="section__head">
+            <h2>{home.services.title}</h2>
+            <p>{home.services.intro}</p>
+          </header>
+          <ul className="cards">
+            {home.services.items.map((s) => (
+              <li key={s.name} className="card">
+                <PhotoSlot label={s.photo} className="card__photo" />
+                <div className="card__body">
+                  <h3>{s.name}</h3>
+                  <p>{s.body}</p>
+                  <Link className="text-link" href={s.href}>
+                    Explore {s.name.toLowerCase()}
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="section section--forest">
+        <div className="container why">
+          <div className="why__text">
+            <p className="eyebrow eyebrow--light">{home.why.eyebrow}</p>
+            <h2>{home.why.title}</h2>
+            <ul className="why__list">
+              {why.map((k) => (
+                <li key={k}>
+                  <h3>
+                    <Fact k={k} />
+                  </h3>
+                  {(k === "noCommission" || k === "studToStud") && (
+                    <p>
+                      <Fact k={k} field="long" />
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <Link className="text-link text-link--light" href="/how-we-install">
+              See how we install
+            </Link>
+          </div>
+          <PhotoSlot label={home.why.photo} tone="dark" className="why__photo" />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <header className="section__head">
+            <h2>{home.process.title}</h2>
+          </header>
+          <ol className="steps">
+            {home.process.steps.map((step, i) => (
+              <li key={step.name} className="step">
+                <span className="step__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{step.name}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section--paper">
+        <div className="container">
+          <header className="section__head section__head--row">
+            <div>
+              <h2>{home.projects.title}</h2>
+              <p>{home.projects.intro}</p>
+            </div>
+            <Link className="text-link" href="/projects">
+              View all projects
+            </Link>
+          </header>
+          <ul className="gallery">
+            {home.projects.items.map((label) => (
+              <li key={label}>
+                <PhotoSlot label={label} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <header className="section__head">
+            <h2>{home.reviews.title}</h2>
+          </header>
+          <ul className="quotes">
+            {reviews.items.map((r) => (
+              <li key={r.name} className="quote">
+                <blockquote>
+                  <p>&ldquo;{r.quote}&rdquo;</p>
+                </blockquote>
+                <p className="quote__who">
+                  <span className="fact-pending" title="Permission to publish name awaiting client">
+                    {r.name}
+                  </span>
+                  {r.place && `, ${r.place}`}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--paper" id="estimate">
+        <div className="container estimate">
+          <div className="estimate__text">
+            <h2>{home.estimate.title}</h2>
+            <p>{home.estimate.body}</p>
+            <div className="estimate__contact">
+              <p>Prefer to talk?</p>
+              <a className="estimate__phone" href={`tel:${site.phone.tel}`}>
+                {site.phone.display}
+              </a>
+              <p className="small">{site.hours.text}</p>
+            </div>
+            <div className="estimate__area">
+              <h3>{home.area.title}</h3>
+              <p>{home.area.body}</p>
+              <p className="small">
+                {site.showroom.street}, {site.showroom.city} &middot; <Fact k="showroomByAppointment" />
+              </p>
+            </div>
+          </div>
+          <div className="estimate__form">
+            <QuoteForm towns={site.towns} />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
