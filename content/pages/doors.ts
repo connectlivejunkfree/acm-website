@@ -19,7 +19,7 @@ export const page = {
       columns: 3,
       items: [
         { name: "Entry doors", body: "Steel and fibreglass entry doors in panel, craftsman and contemporary styles, with decorative glass and hardware options.", image: "entry-door-closeup" },
-        { name: "Patio doors", body: "Sliding and hinged French patio doors that open the kitchen or family room to the yard.", image: "patio-slider" },
+        { name: "Patio doors", body: "Sliding and hinged French patio doors that open the kitchen or family room to the yard.", image: "acm-patio-doors" },
         { name: "Storm and interior doors", body: "Storm doors that protect the entry and add ventilation, plus pre-hung interior and sliding barn doors.", image: "home-shutters" },
       ],
     },
@@ -69,6 +69,7 @@ export const page = {
         { q: "Do you install patio doors in winter?", a: "Yes. We protect the opening and the room while we work and finish as quickly as conditions allow." },
       ],
     },
+    { type: "brands" },
     { type: "cta", title: "Picture a new front door on your home", body: "Visit the showroom by appointment or book a free in-home consultation." },
   ] satisfies Block[],
 };

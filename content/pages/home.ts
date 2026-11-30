@@ -13,9 +13,9 @@ export const home = {
     title: "Windows and doors, installed properly by the family that stands behind them.",
     body: "Replacement windows, entry and patio doors, and basement egress windows for homes across Oshawa and Durham Region.",
     primary: "Book a free consultation",
-    photo: "hero-house-dusk",
+    photo: "acm-hero-modern-home",
   },
-  proof: ["since", "northStar", "bbb", "wsib", "family"],
+  proof: ["since", "northStar", "wsib", "family"],
   services: {
     title: "What we install",
     intro: "Tell us about the opening and we will recommend the right product for your home and budget.",
@@ -24,7 +24,7 @@ export const home = {
         name: "Replacement windows",
         body: "Casement, awning, double hung, slider, bay, bow and picture windows, made to measure.",
         href: "/windows",
-        photo: "windows-bright-room",
+        photo: "acm-bright-room-windows",
       },
       {
         name: "Entry doors",
@@ -36,13 +36,13 @@ export const home = {
         name: "Patio and storm doors",
         body: "Sliding patio doors, storm doors and interior doors, supplied and fitted.",
         href: "/doors",
-        photo: "patio-slider",
+        photo: "acm-patio-doors",
       },
       {
         name: "Basement egress windows",
         body: "A brighter, safer basement: the foundation opening, window well and drainage planned as one job.",
         href: "/egress",
-        photo: "basement-window",
+        photo: "acm-basement-window",
       },
     ],
   },
@@ -61,12 +61,12 @@ export const home = {
         name: "Vinyl windows and patio doors",
         body: "Casement, awning, hung, slider, bay, bow and custom shapes in a range of colours and glass packages.",
         brand: "North Star",
-        photo: "window-seat",
+        photo: "acm-bay-window-seat",
       },
       {
         name: "Steel and fibreglass entry doors",
         body: "Entry systems with sidelites, transoms, decorative glass and hardware to suit the house.",
-        brand: "Doorplex",
+        brand: "Dorplex",
         photo: "entry-double-doors",
       },
       {
@@ -100,7 +100,7 @@ export const home = {
   projects: {
     title: "Homes like yours, across Durham",
     intro: "From a single front door to every window in the house.",
-    items: ["home-brick-colonial", "home-siding", "home-shutters", "home-brick-gable", "entry-double-doors", "home-gable-glass"],
+    items: ["acm-living-room-windows", "home-brick-colonial", "acm-bay-window-seat", "entry-double-doors", "home-shutters", "acm-patio-doors"],
   },
   reviews: { title: "What clients say" },
   area: {

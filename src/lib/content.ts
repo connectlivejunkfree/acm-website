@@ -4,7 +4,7 @@ import navigation from "../../content/navigation.json";
 import reviews from "../../content/reviews.json";
 import pricing from "../../content/pricing.json";
 
-export type FactStatus = "confirmed" | "pending" | "removed";
+export type FactStatus = "confirmed" | "published" | "pending" | "removed";
 export type FactKey = Exclude<keyof typeof facts, "_note">;
 
 type Fact = { text: string; long?: string; status: FactStatus; source: string };

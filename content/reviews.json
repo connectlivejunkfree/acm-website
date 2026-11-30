@@ -1,8 +1,65 @@
 {
-  "_note": "Short excerpts from testimonials already published on the current site. status pending = client must confirm permission to keep names. Do not add reviews that are not real and sourced.",
+  "_note": "Testimonials published on ACM's current site (acmdoorsandwindows.com/testimonials), copied word for word. 'quote' is a short excerpt taken verbatim from 'full'. status published = already public on ACM's own site. Never add a review that is not real and sourced.",
   "items": [
-    { "quote": "Excellent products, service, and prices.", "name": "Paul Hapon", "place": "", "source": "acmdoorsandwindows.com/testimonials", "status": "pending" },
-    { "quote": "Your work ethics are pristine and so professional.", "name": "Dianne & Ted Houghton", "place": "", "source": "acmdoorsandwindows.com/testimonials", "status": "pending" },
-    { "quote": "We highly recommend ACM Doors & Windows!", "name": "Gerry & Barb Marshall", "place": "Whitby", "source": "acmdoorsandwindows.com/testimonials", "status": "pending" }
+    {
+      "quote": "We changed 22 large windows in our home which included three bay windows. ACM Doors and Windows exceeded our expectations.",
+      "full": [
+        "When the time came to replace all the windows in our home, we reached out to ACM Doors and Windows. We had already interviewed many other companies but with further contemplation we decided to meet with ACM Doors and Windows as a final consideration. We were simply astounded.",
+        "ACM Doors and Windows is consistent, trustworthy, honest, meticulous. He is very supportive and an expert guide in navigating the process from start to finish. He hires only those who will work for him in the way that reflects his values and when they were in our home, ACM Doors and Windows and his staff worked quietly, diligently, carefully and with respect.",
+        "We changed 22 large windows in our home which included three bay windows. ACM Doors and Windows exceeded our expectations. Though the old windows needed changing the main reluctance was the loss of character that we saw happening all around us in other homes where windows were being changed. He made sure to transform our home with these windows and when he was finished, the fresh and updated look complimented our home MORE than the originals and the character that we were so concerned to lose... he carefully crafted beauty into each window.",
+        "At the end of the day, ACM Doors and Windows and his staff ensured that their work spaces were cleaned. We were able to go about the business of living in our home each day with truly very little effect. We have never seen our home look so lovely, and we are so proud that we live in it. It is the talk of the neighbourhood!"
+      ],
+      "name": "Steven and Barbara Vance",
+      "place": "",
+      "date": "June 2017",
+      "source": "acmdoorsandwindows.com/testimonials (shortened; full text on the current site)",
+      "status": "published"
+    },
+    {
+      "quote": "Excellent products, service, and prices. I have bought North Star windows through ACM for a number of years.",
+      "full": [
+        "Excellent products, service, and prices. I have bought North Star windows through ACM for a number of years. The owner is very patient and knowledgeable. Would recommend ACM to customers wanting an installed product, DIYers, and contractors."
+      ],
+      "name": "Paul Hapon",
+      "place": "",
+      "date": "",
+      "source": "acmdoorsandwindows.com/testimonials",
+      "status": "published"
+    },
+    {
+      "quote": "Your work ethics are pristine and so professional.",
+      "full": [
+        "Dear ACM, Just a short note to thank you for the wonderful job you did on our replacement windows. From the very first time we met you in your showroom, we felt very confident and comfortable with your sales experience. We were replacing a lot of windows but after checking out other window people, we knew for sure that we would go with you.",
+        "Your work ethics are pristine and so professional. We would highly recommend you to other clients, so please do not hesitate to use our name as a reference."
+      ],
+      "name": "Dianne & Ted Houghton",
+      "place": "",
+      "date": "",
+      "source": "acmdoorsandwindows.com/testimonials",
+      "status": "published"
+    },
+    {
+      "quote": "All work was completed on time and on budget and the quality of our windows was everything that ACM had promised.",
+      "full": [
+        "It is very rare to find a competent home improvement provider such as ACM and his staff at ACM Doors & Windows. All work was completed on time and on budget and the quality of our windows was everything that ACM had promised.",
+        "ACM's product knowledge and professional workmanship are exceptional, and we could not believe how meticulously clean our home was after each window was installed. We highly recommend ACM Doors & Windows!"
+      ],
+      "name": "Gerry & Barb Marshall",
+      "place": "Whitby",
+      "date": "",
+      "source": "acmdoorsandwindows.com/testimonials",
+      "status": "published"
+    },
+    {
+      "quote": "ACM installed them himself, never left one piece of rubbish. Great job. 10/10!",
+      "full": [
+        "It was a pleasure dealing with ACM from start to finish. Everything was very professionally done on time and to my satisfaction. The new windows look great and were as promised. ACM installed them himself, never left one piece of rubbish. Great job. 10/10!"
+      ],
+      "name": "Gord Johnson",
+      "place": "Oshawa",
+      "date": "June 2014",
+      "source": "acmdoorsandwindows.com/testimonials",
+      "status": "published"
+    }
   ]
 }

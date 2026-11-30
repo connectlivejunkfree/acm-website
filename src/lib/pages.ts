@@ -8,6 +8,7 @@ import { page as about } from "../../content/pages/about";
 import { page as projects } from "../../content/pages/projects";
 import { page as serviceAreas } from "../../content/pages/service-areas";
 import { page as contact } from "../../content/pages/contact";
+import { page as testimonials } from "../../content/pages/testimonials";
 
 export type Page = { title: string; description: string; blocks: Block[] };
 
@@ -21,5 +22,6 @@ export const pages: Record<string, Page> = {
   about,
   projects,
   "service-areas": serviceAreas,
+  testimonials,
   contact,
 };

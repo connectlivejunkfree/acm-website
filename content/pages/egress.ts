@@ -59,7 +59,7 @@ export const page = {
         "An egress window combines excavation, concrete cutting, framing, waterproofing and drainage. A shortcut in any one of them can mean water in the basement years later.",
         "{{fact:egressCode}}.",
       ],
-      image: "install-frame",
+      image: "acm-basement-window",
     },
     {
       type: "faq",

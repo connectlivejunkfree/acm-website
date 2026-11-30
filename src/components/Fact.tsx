@@ -7,7 +7,7 @@ export function Fact({ k, field = "text" }: Props) {
   const fact = getFact(k);
   if (fact.status === "removed") return null;
   const words = (field === "long" && fact.long) || fact.text;
-  if (reviewMode && fact.status !== "confirmed") {
+  if (reviewMode && fact.status === "pending") {
     return (
       <span className="fact-pending" data-fact={k} title="Awaiting client confirmation">
         {words}

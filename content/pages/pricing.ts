@@ -37,7 +37,7 @@ export const page = {
     {
       type: "split",
       title: "How to get the most from your budget",
-      image: "windows-bright-room",
+      image: "acm-living-room-windows",
       body: ["A few decisions make a bigger difference than chasing the lowest per-window price."],
       bullets: [
         "Prioritise: replace the worst windows and the front of the house first, and plan the rest in phases.",

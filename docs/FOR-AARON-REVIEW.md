@@ -37,7 +37,9 @@ Also confirm: does ACM offer financing? (A hidden slot is ready.)
 
 ## 2. Business claims (content/business-facts.json)
 
-Every claim taken from the current site is marked pending and underlined in the preview. See `docs/CLIENT-CONFIRMATIONS.md` for the full list with questions (name, owner, address, since 1983, North Star dealer, BBB A+, WSIB, no commission sales, owner oversees installs, stud-to-stud method, warranty, what a quote includes, brands, egress scope).
+Claims ACM already makes on its current website are shown as written (status "published", no underline): since 1983, family owned, original authorized North Star dealer, BBB accredited with an A+ rating, insured and WSIB compliant, no commission sales, owner oversees sales and installs, stud-to-stud installation, "we service what we sell", "we gladly stand behind our installations", showroom by appointment, free quote, Oshawa Chamber of Commerce Business of the Month, and the brands carried. Aaron should still tell us if any is out of date (for example, the BBB rating today, or a brand he no longer carries).
+
+Still underlined (our wording, not his): what a standard quote includes. See `docs/CLIENT-CONFIRMATIONS.md` for the open questions (which name, which address, which email).
 
 ## 3. Statements written into page copy
 
@@ -60,11 +62,13 @@ These are written as general descriptions of how a good installer works. Aaron s
 
 ## 4. Testimonials (content/reviews.json)
 
-Five short excerpts from the testimonials already on ACM's site. Confirm permission to keep the names, and share the Google Business Profile link so recent reviews can be added.
+All five testimonials from ACM's current site are kept, with names and dates as published: Steven and Barbara Vance (June 2017), Paul Hapon, Dianne & Ted Houghton, Gerry & Barb Marshall (Whitby), Gord Johnson (Oshawa, June 2014). Full text is on /testimonials; the homepage and About page show short word-for-word excerpts. Edits made: the Vance letter is shortened (the full letter stays on the current site), and two typos were fixed ("if very patient" to "is very patient", "MORE that" to "MORE than"). Ask Aaron for his Google Business Profile link so recent reviews can be added.
 
 ## 5. Photos (content/images.json)
 
-All 16 photos are licensed stock images from Pexels (free for commercial use), standing in for ACM's own work. Each shows a "Sample photo" tag in the preview. Launch is blocked until they are replaced or approved.
+ACM's own logo, supplier logos, BBB badge and seven photos from the current site are now used (status "client", no tag): the homepage banner house, three window interiors, the patio door collage, the basement window in brick, and the window frame cutaway. They look like supplier or stock images rather than ACM jobs, so the site never calls them ACM projects. Ask Aaron whether he has the rights to them (they are already on his site) and for real project photos.
+
+The remaining photos are licensed stock images from Pexels (free for commercial use), standing in where ACM's site had nothing suitable (front doors, installers at work, house exteriors). Each shows a "Sample photo" tag in the preview. Launch is blocked until they are replaced or approved.
 
 | Key | Shows | Source | Replace with (ACM photo) |
 | --- | --- | --- | --- |

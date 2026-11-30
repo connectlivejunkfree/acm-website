@@ -14,12 +14,12 @@ export const page = {
     {
       type: "slot",
       title: "Sample photos",
-      body: "Every photo on this page is a licensed stock image standing in for ACM's own work. Each will be replaced with a real ACM project photo, labelled by town and product.",
+      body: "Photos without a tag come from ACM's current website. Photos tagged 'Sample photo' are licensed stock stand-ins. All of them should be replaced with real ACM project photos, labelled by town and product.",
     },
     {
       type: "gallery",
       title: "Recent work",
-      images: ["home-brick-colonial", "entry-double-doors", "home-shutters", "windows-bright-room", "home-siding", "patio-slider", "home-gable-glass", "window-seat", "basement-window"],
+      images: ["home-brick-colonial", "entry-double-doors", "home-shutters", "acm-living-room-windows", "acm-bay-window-seat", "acm-bright-room-windows", "home-siding", "patio-slider", "home-gable-glass", "acm-patio-doors", "basement-window"],
     },
     {
       type: "cards",

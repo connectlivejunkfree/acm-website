@@ -1,7 +1,7 @@
 import type { Block } from "@/components/Blocks";
 
 export const page = {
-  title: "About ACM Doors & Windows",
+  title: "About ACM PRO Windows & Doors",
   description:
     "A family-run window and door company serving Oshawa and Durham Region homeowners, with an appointment-only showroom in Oshawa.",
   blocks: [
@@ -42,7 +42,8 @@ export const page = {
         { name: "Someone to call", body: "{{fact:serviceWhatWeSell}}. If something needs adjusting, you know exactly who to call." },
       ],
     },
-    { type: "reviews", title: "In our clients' words", all: true },
+    { type: "brands" },
+    { type: "reviews", title: "In our clients' words" },
     { type: "cta", title: "Come and see us", body: "{{fact:showroomByAppointment}} at our Oshawa showroom, or book a free consultation at home." },
   ] satisfies Block[],
 };

@@ -5,7 +5,9 @@ import { PriceRange, formatCad } from "./PriceRange";
 import { QuoteForm } from "./QuoteForm";
 import { ReviewSlot } from "./ReviewSlot";
 import { Rich } from "./Rich";
-import { pricing, reviews, site, type FactKey } from "@/lib/content";
+import { Testimonials } from "./Testimonials";
+import { BrandBand } from "./BrandBand";
+import { pricing, site, type FactKey } from "@/lib/content";
 
 /*
  * Every inner page is a list of blocks written in content/pages/<page>.ts.
@@ -26,7 +28,8 @@ export type Block =
   | { type: "tiers"; title?: string; intro?: string }
   | { type: "priceTable"; title: string; intro?: string; filter?: string[] }
   | { type: "gallery"; title: string; intro?: string; images: string[]; tone?: "paper" }
-  | { type: "reviews"; title?: string; all?: boolean }
+  | { type: "reviews"; title?: string; intro?: string; all?: boolean; full?: boolean }
+  | { type: "brands" }
   | { type: "towns"; title: string; intro?: string; towns: { name: string; body: string }[] }
   | { type: "slot"; title: string; body: string }
   | { type: "contact"; title: string; intro: string }
@@ -351,31 +354,25 @@ function BlockView({ b }: { b: Block }) {
         </section>
       );
 
-    case "reviews": {
-      const items = b.all ? reviews.items : reviews.items.slice(0, 3);
+    case "reviews":
       return (
         <section className="section section--paper">
           <div className="container">
-            <Head title={b.title ?? "What clients say"} />
-            <ul className="quotes">
-              {items.map((r) => (
-                <li key={r.name} className="quote">
-                  <blockquote>
-                    <p>&ldquo;{r.quote}&rdquo;</p>
-                  </blockquote>
-                  <p className="quote__who">
-                    <span className="fact-pending" title="Permission to publish name awaiting client">
-                      {r.name}
-                    </span>
-                    {r.place && `, ${r.place}`}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <Head title={b.title ?? "What clients say"} intro={b.intro} />
+            <Testimonials full={b.full} limit={b.all || b.full ? undefined : 3} />
+            {!b.full && (
+              <p className="quotes__more">
+                <Link className="text-link" href="/testimonials">
+                  Read the full testimonials
+                </Link>
+              </p>
+            )}
           </div>
         </section>
       );
-    }
+
+    case "brands":
+      return <BrandBand />;
 
     case "towns":
       return (

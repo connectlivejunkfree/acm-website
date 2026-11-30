@@ -18,7 +18,7 @@ if (!existsSync(appDir)) {
 
 // 1. Content files are consistent -------------------------------------------
 const facts = JSON.parse(readFileSync(join(root, "content/business-facts.json"), "utf8"));
-const statuses = new Set(["confirmed", "pending", "removed"]);
+const statuses = new Set(["confirmed", "published", "pending", "removed"]);
 for (const [key, f] of Object.entries(facts)) {
   if (key.startsWith("_")) continue;
   if (!statuses.has(f.status)) fail("facts", "business-facts.json", `"${key}" has status "${f.status}"`);
@@ -52,6 +52,14 @@ const images = JSON.parse(readFileSync(join(root, "content/images.json"), "utf8"
 const samples = Object.entries(images.items).filter(([, i]) => i.status === "sample").map(([k]) => k);
 if (!reviewMode && samples.length) fail("images", "content/images.json", `${samples.length} sample stock photos still in use`);
 
+// Testimonials: every one needs a name, a source and verbatim text
+const reviewsFile = JSON.parse(readFileSync(join(root, "content/reviews.json"), "utf8"));
+for (const r of reviewsFile.items) {
+  if (!r.name || !r.source) fail("reviews", "content/reviews.json", `testimonial "${r.quote}" has no name or source`);
+  if (!r.full?.join(" ").includes(r.quote.replace(/\.$/, "")))
+    fail("reviews", "content/reviews.json", `excerpt for ${r.name} is not taken word for word from the full text`);
+}
+
 // 2. Built pages ------------------------------------------------------------
 const claims = JSON.parse(readFileSync(join(root, "scripts/checks/claims-patterns.json"), "utf8"));
 const pages = readdirSync(appDir).filter((f) => f.endsWith(".html") && !f.startsWith("_") && !f.startsWith("["));
@@ -71,7 +79,10 @@ for (const file of pages) {
   const html = readFileSync(join(appDir, file), "utf8");
   const text = visibleText(html);
   // Preview-only notes for the reviewer (review slots) are not customer-facing claims.
-  const claimText = visibleText(html.replace(/<div class="review-slot"[\s\S]*?<\/div>/g, " "));
+  // Testimonials are clients' own published words (sourced in content/reviews.json), not ACM's claims.
+  const claimText = visibleText(
+    html.replace(/<div class="review-slot"[\s\S]*?<\/div>/g, " ").replace(/<blockquote[\s\S]*?<\/blockquote>/g, " "),
+  );
 
   // claims
   for (const rule of claims.forbidden) {

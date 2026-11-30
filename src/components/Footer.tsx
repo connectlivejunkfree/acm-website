@@ -2,6 +2,7 @@ import Link from "next/link";
 import { navigation, site } from "@/lib/content";
 import { Fact } from "./Fact";
 import { Logo } from "./Logo";
+import { BbbBadge } from "./BrandBand";
 
 export function Footer() {
   const s = site.showroom;
@@ -13,6 +14,12 @@ export function Footer() {
           <p>
             <Fact k="since" field="long" />.
           </p>
+          <div className="footer__badges">
+            <BbbBadge size={64} />
+            <p className="small">
+              <Fact k="bbb" />. <Fact k="chamberAward" />.
+            </p>
+          </div>
         </div>
         <div>
           <h2 className="footer__heading">Showroom</h2>

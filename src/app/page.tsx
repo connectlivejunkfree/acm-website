@@ -6,7 +6,9 @@ import { Photo } from "@/components/Photo";
 import { QuoteForm } from "@/components/QuoteForm";
 import { PriceRange } from "@/components/PriceRange";
 import { ReviewSlot } from "@/components/ReviewSlot";
-import { pricing, reviews, site, type FactKey } from "@/lib/content";
+import { Testimonials } from "@/components/Testimonials";
+import { BrandBand } from "@/components/BrandBand";
+import { pricing, site, type FactKey } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: { absolute: `${home.meta.title} | ${site.name.text}` },
@@ -47,6 +49,8 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      <BrandBand />
 
       <section className="section">
         <div className="container">
@@ -109,11 +113,7 @@ export default function HomePage() {
             {home.lines.items.map((line) => (
               <li key={line.name} className="line">
                 <Photo k={line.photo} className="line__photo" sizes="(max-width: 860px) 100vw, 33vw" />
-                <p className="line__brand">
-                  <span className="fact-pending" title="Dealer status awaiting client confirmation">
-                    {line.brand}
-                  </span>
-                </p>
+                <p className="line__brand">{line.brand}</p>
                 <h3>{line.name}</h3>
                 <p>{line.body}</p>
               </li>
@@ -220,21 +220,12 @@ export default function HomePage() {
           <header className="section__head">
             <h2>{home.reviews.title}</h2>
           </header>
-          <ul className="quotes">
-            {reviews.items.map((r) => (
-              <li key={r.name} className="quote">
-                <blockquote>
-                  <p>&ldquo;{r.quote}&rdquo;</p>
-                </blockquote>
-                <p className="quote__who">
-                  <span className="fact-pending" title="Permission to publish name awaiting client">
-                    {r.name}
-                  </span>
-                  {r.place && `, ${r.place}`}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <Testimonials limit={3} />
+          <p className="quotes__more">
+            <Link className="text-link" href="/testimonials">
+              Read all five testimonials
+            </Link>
+          </p>
         </div>
       </section>
 

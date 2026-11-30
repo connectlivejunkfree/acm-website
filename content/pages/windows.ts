@@ -11,7 +11,7 @@ export const page = {
       title: "Quieter rooms, more light, and windows that simply work.",
       intro:
         "Made-to-measure replacement windows for homes across Oshawa, Whitby, Courtice, Bowmanville and Clarington, chosen with you and installed by our own family-run team.",
-      image: "windows-bright-room",
+      image: "acm-bright-room-windows",
     },
     {
       type: "intro",
@@ -42,7 +42,7 @@ export const page = {
       type: "split",
       eyebrow: "Choosing glass and features",
       title: "What actually makes a window comfortable",
-      image: "window-seat",
+      image: "acm-window-profile",
       body: [
         "The frame is only part of the story. Comfort in a Durham winter comes mostly from the glass package and from how carefully the window is installed and sealed.",
       ],
@@ -86,6 +86,7 @@ export const page = {
         { q: "Do new windows include trim and clean-up?", a: "{{fact:quoteIncludes}}" },
       ],
     },
+    { type: "brands" },
     { type: "cta", title: "See what new windows would look like in your home", body: "Book a free consultation and we will measure, talk through options and give you a clear quote." },
   ] satisfies Block[],
 };

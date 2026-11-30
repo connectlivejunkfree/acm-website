@@ -1,6 +1,83 @@
 {
-  "_note": "Sample stock photos from Pexels (Pexels License: free for commercial use, no attribution required). Every one is a stand-in until ACM supplies real project photos. Never present these as ACM work.",
+  "_note": "status client = image ACM already uses on its current website (acmdoorsandwindows.com), kept for brand familiarity. status sample = Pexels stock stand-in (Pexels License), shown with a 'Sample photo' tag in previews and blocked at launch. Never present either as a specific ACM project unless ACM confirms it is one.",
   "items": {
+    "acm-hero-modern-home": {
+      "src": "/images/acm/photos/hero-modern-home.jpg",
+      "alt": "Modern two-storey home with large windows",
+      "width": 1600,
+      "height": 899,
+      "source": "https://www.acmdoorsandwindows.com",
+      "sourceTitle": "ACM's own site (current homepage banner)",
+      "license": "Used by ACM on its current website",
+      "status": "client",
+      "replaceWith": ""
+    },
+    "acm-living-room-windows": {
+      "src": "/images/acm/photos/living-room-windows.jpg",
+      "alt": "Living room with tall windows and a fireplace",
+      "width": 1345,
+      "height": 1600,
+      "source": "https://www.acmdoorsandwindows.com",
+      "sourceTitle": "ACM's own site (current windows page)",
+      "license": "Used by ACM on its current website",
+      "status": "client",
+      "replaceWith": ""
+    },
+    "acm-bay-window-seat": {
+      "src": "/images/acm/photos/bay-window-seat.jpg",
+      "alt": "Bay window with arched tops and a window seat",
+      "width": 1600,
+      "height": 900,
+      "source": "https://www.acmdoorsandwindows.com",
+      "sourceTitle": "ACM's own site (current windows page)",
+      "license": "Used by ACM on its current website",
+      "status": "client",
+      "replaceWith": ""
+    },
+    "acm-bright-room-windows": {
+      "src": "/images/acm/photos/bright-room-windows.jpg",
+      "alt": "Bright room with a large divided-lite window",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://www.acmdoorsandwindows.com",
+      "sourceTitle": "ACM's own site (current windows page)",
+      "license": "Used by ACM on its current website",
+      "status": "client",
+      "replaceWith": ""
+    },
+    "acm-patio-doors": {
+      "src": "/images/acm/photos/patio-door-collage.jpg",
+      "alt": "Patio and sliding doors opening rooms to the outdoors",
+      "width": 1483,
+      "height": 1000,
+      "source": "https://www.acmdoorsandwindows.com",
+      "sourceTitle": "ACM's own site (current doors page)",
+      "license": "Used by ACM on its current website",
+      "status": "client",
+      "replaceWith": ""
+    },
+    "acm-basement-window": {
+      "src": "/images/acm/photos/basement-window-brick.jpg",
+      "alt": "Basement window set into a brick foundation wall",
+      "width": 615,
+      "height": 318,
+      "source": "https://www.acmdoorsandwindows.com",
+      "sourceTitle": "ACM's own site (current egress page)",
+      "license": "Used by ACM on its current website",
+      "status": "client",
+      "replaceWith": ""
+    },
+    "acm-window-profile": {
+      "src": "/images/acm/photos/window-profile-cutaway.jpg",
+      "alt": "Cutaway of a multi-chamber vinyl window frame with sealed glass",
+      "width": 570,
+      "height": 588,
+      "source": "https://www.acmdoorsandwindows.com",
+      "sourceTitle": "ACM's own site (current homepage)",
+      "license": "Used by ACM on its current website",
+      "status": "client",
+      "replaceWith": ""
+    },
     "hero-house-dusk": {
       "src": "/images/stock/hero-house-dusk.jpg",
       "alt": "Two-storey home at dusk with warm interior lights",

@@ -17,8 +17,8 @@
       "href": "/how-we-install"
     },
     {
-      "label": "Projects",
-      "href": "/projects"
+      "label": "Testimonials",
+      "href": "/testimonials"
     },
     {
       "label": "Pricing",
@@ -51,8 +51,12 @@
       "href": "/projects"
     },
     {
-      "label": "About and reviews",
+      "label": "About",
       "href": "/about"
+    },
+    {
+      "label": "Testimonials",
+      "href": "/testimonials"
     },
     {
       "label": "Pricing guide",
