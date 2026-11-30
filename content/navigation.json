@@ -1,20 +1,70 @@
 {
   "main": [
-    { "label": "Windows", "href": "/windows" },
-    { "label": "Doors", "href": "/doors" },
-    { "label": "Egress windows", "href": "/egress" },
-    { "label": "How we install", "href": "/how-we-install" },
-    { "label": "Projects", "href": "/projects" },
-    { "label": "About", "href": "/about" }
+    {
+      "label": "Windows",
+      "href": "/windows"
+    },
+    {
+      "label": "Doors",
+      "href": "/doors"
+    },
+    {
+      "label": "Egress windows",
+      "href": "/egress"
+    },
+    {
+      "label": "How we install",
+      "href": "/how-we-install"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    }
   ],
   "footer": [
-    { "label": "Windows", "href": "/windows" },
-    { "label": "Doors", "href": "/doors" },
-    { "label": "Egress windows", "href": "/egress" },
-    { "label": "How we install", "href": "/how-we-install" },
-    { "label": "Projects", "href": "/projects" },
-    { "label": "About and reviews", "href": "/about" },
-    { "label": "Service areas", "href": "/service-areas" },
-    { "label": "Contact", "href": "/contact" }
+    {
+      "label": "Windows",
+      "href": "/windows"
+    },
+    {
+      "label": "Doors",
+      "href": "/doors"
+    },
+    {
+      "label": "Egress windows",
+      "href": "/egress"
+    },
+    {
+      "label": "How we install",
+      "href": "/how-we-install"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects"
+    },
+    {
+      "label": "About and reviews",
+      "href": "/about"
+    },
+    {
+      "label": "Pricing guide",
+      "href": "/pricing"
+    },
+    {
+      "label": "Service areas",
+      "href": "/service-areas"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
   ]
 }

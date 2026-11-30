@@ -53,6 +53,30 @@ export function QuoteForm({ towns }: Props) {
           <option>Somewhere else</option>
         </select>
       </div>
+      <div className="field">
+        <label htmlFor="q-size">Project size</label>
+        <select id="q-size" name="size" defaultValue="">
+          <option value="" disabled>
+            Choose one
+          </option>
+          <option>One door or window</option>
+          <option>2 to 5 openings</option>
+          <option>6 to 15 openings</option>
+          <option>Whole home</option>
+        </select>
+      </div>
+      <div className="field">
+        <label htmlFor="q-budget">
+          Budget in mind <span className="optional">(optional)</span>
+        </label>
+        <select id="q-budget" name="budget" defaultValue="">
+          <option value="">Not sure yet</option>
+          <option>Under $5,000</option>
+          <option>$5,000 to $15,000</option>
+          <option>$15,000 to $40,000</option>
+          <option>Over $40,000</option>
+        </select>
+      </div>
       <fieldset className="field field--wide">
         <legend>What is the project?</legend>
         <div className="chips">
@@ -72,7 +96,7 @@ export function QuoteForm({ towns }: Props) {
       </div>
       <div className="field--wide quote-form__foot">
         <button className="btn btn--primary" type="submit">
-          Request my free estimate
+          Request my free consultation
         </button>
         <p className="small">We call you back to arrange a visit. Submitting is a request, not a booking.</p>
       </div>

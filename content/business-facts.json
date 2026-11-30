@@ -1,16 +1,93 @@
 {
   "_note": "Every business claim on the website lives here. Pages refer to a fact by its key and never retype it. status: confirmed = client approved in writing; pending = taken from the old site, waiting for the client; removed = never shown. 'source' says where the wording came from.",
-  "since": { "text": "Since 1983", "long": "Serving Durham Region homeowners since 1983", "status": "pending", "source": "current site meta description" },
-  "family": { "text": "Family owned and operated", "status": "pending", "source": "current homepage" },
-  "northStar": { "text": "Authorized North Star dealer", "long": "The original authorized North Star Window & Door dealer in Durham Region", "status": "pending", "source": "current homepage; not visible on North Star's dealer map yet" },
-  "bbb": { "text": "BBB accredited, A+ rating", "status": "pending", "source": "current homepage; check bbb.org before launch" },
-  "wsib": { "text": "Insured and WSIB compliant", "status": "pending", "source": "current homepage" },
-  "noCommission": { "text": "No commissioned salespeople", "long": "You deal with the family, not a commissioned salesperson.", "status": "pending", "source": "current homepage" },
-  "ownerOversees": { "text": "The owner oversees every sale and installation", "status": "pending", "source": "current homepage ('we oversee all sales and installations')" },
-  "studToStud": { "text": "Full stud-to-stud installation", "long": "Where it suits the home, we remove the old frame and install the new window stud to stud, rather than fitting a new window inside the old frame.", "status": "pending", "source": "current homepage; client to explain when each method is used" },
-  "serviceWhatWeSell": { "text": "We service what we sell", "status": "pending", "source": "current homepage" },
-  "showroomByAppointment": { "text": "Showroom visits by appointment", "status": "pending", "source": "current homepage" },
-  "freeEstimate": { "text": "Free in-home estimate", "status": "pending", "source": "current homepage ('Get a free quote')" },
-  "egressCode": { "text": "Egress windows cut and installed to meet the Ontario Building Code", "status": "pending", "source": "current egress page; confirm permit handling separately" },
-  "chamberAward": { "text": "Oshawa Chamber of Commerce Business of the Month", "status": "removed", "source": "current site; year unknown, not shown until confirmed" }
+  "since": {
+    "text": "Since 1983",
+    "long": "Serving Durham Region homeowners since 1983",
+    "status": "pending",
+    "source": "current site meta description"
+  },
+  "family": {
+    "text": "Family owned and operated",
+    "status": "pending",
+    "source": "current homepage"
+  },
+  "northStar": {
+    "text": "Authorized North Star dealer",
+    "long": "The original authorized North Star Window & Door dealer in Durham Region",
+    "status": "pending",
+    "source": "current homepage; not visible on North Star's dealer map yet"
+  },
+  "bbb": {
+    "text": "BBB accredited, A+ rating",
+    "status": "pending",
+    "source": "current homepage; check bbb.org before launch"
+  },
+  "wsib": {
+    "text": "Insured and WSIB compliant",
+    "status": "pending",
+    "source": "current homepage"
+  },
+  "noCommission": {
+    "text": "No commissioned salespeople",
+    "long": "You deal with the family, not a commissioned salesperson.",
+    "status": "pending",
+    "source": "current homepage"
+  },
+  "ownerOversees": {
+    "text": "The owner oversees every sale and installation",
+    "status": "pending",
+    "source": "current homepage ('we oversee all sales and installations')"
+  },
+  "studToStud": {
+    "text": "Full stud-to-stud installation",
+    "long": "Where it suits the home, we remove the old frame and install the new window stud to stud, rather than fitting a new window inside the old frame.",
+    "status": "pending",
+    "source": "current homepage; client to explain when each method is used"
+  },
+  "serviceWhatWeSell": {
+    "text": "We service what we sell",
+    "status": "pending",
+    "source": "current homepage"
+  },
+  "showroomByAppointment": {
+    "text": "Showroom visits by appointment",
+    "status": "pending",
+    "source": "current homepage"
+  },
+  "freeEstimate": {
+    "text": "Free in-home estimate",
+    "status": "pending",
+    "source": "current homepage ('Get a free quote')"
+  },
+  "egressCode": {
+    "text": "Egress windows cut and installed to meet the Ontario Building Code",
+    "status": "pending",
+    "source": "current egress page; confirm permit handling separately"
+  },
+  "chamberAward": {
+    "text": "Oshawa Chamber of Commerce Business of the Month",
+    "status": "removed",
+    "source": "current site; year unknown, not shown until confirmed"
+  },
+  "financing": {
+    "text": "Financing available",
+    "long": "Ask about financing options for larger projects.",
+    "status": "removed",
+    "source": "No evidence ACM offers financing. Placeholder slot only; set to pending or confirmed if the client confirms a program."
+  },
+  "quoteIncludes": {
+    "text": "Every quote covers removal and disposal of the old units, installation, trim and clean-up",
+    "status": "pending",
+    "source": "Inferred scope; client to confirm exactly what a standard quote includes"
+  },
+  "warranty": {
+    "text": "Manufacturer warranty plus ACM's own workmanship warranty",
+    "status": "pending",
+    "source": "Current site: 'We gladly stand behind our installations'. Terms and length to be confirmed in writing"
+  },
+  "brands": {
+    "text": "North Star, Doorplex, Everlast, Kaycan and Eclipse",
+    "status": "pending",
+    "source": "Logos and text on the current site; confirm current dealer status for each"
+  }
 }

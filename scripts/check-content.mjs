@@ -30,6 +30,14 @@ const used = [...homeSrc.matchAll(/fact: "(\w+)"/g)].map((m) => m[1]);
 const lists = [...homeSrc.matchAll(/(?:proof|points): \[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1]));
 for (const k of [...used, ...lists]) if (!facts[k]) fail("facts", "content/pages/home.ts", `refers to unknown fact "${k}"`);
 
+// Prices: only ACM-confirmed numbers, never estimates
+const pricing = JSON.parse(readFileSync(join(root, "content/pricing.json"), "utf8"));
+for (const t of pricing.tiers) {
+  if ((t.from != null || t.to != null) && pricing.status !== "confirmed")
+    fail("pricing", "content/pricing.json", `"${t.key}" has a number but pricing status is "${pricing.status}"`);
+  if (t.from != null && t.to != null && t.from >= t.to) fail("pricing", "content/pricing.json", `"${t.key}" from >= to`);
+}
+
 // 2. Built pages ------------------------------------------------------------
 const claims = JSON.parse(readFileSync(join(root, "scripts/checks/claims-patterns.json"), "utf8"));
 const pages = readdirSync(appDir).filter((f) => f.endsWith(".html") && !f.startsWith("_") && !f.startsWith("["));
@@ -48,12 +56,14 @@ for (const file of pages) {
   const page = "/" + file.replace(/\.html$/, "").replace(/^index$/, "");
   const html = readFileSync(join(appDir, file), "utf8");
   const text = visibleText(html);
+  // Preview-only notes for the reviewer (review slots) are not customer-facing claims.
+  const claimText = visibleText(html.replace(/<div class="review-slot"[\s\S]*?<\/div>/g, " "));
 
   // claims
   for (const rule of claims.forbidden) {
-    for (const m of text.matchAll(new RegExp(rule.pattern, "gi"))) {
-      const allowed = claims.allow.some((a) => a.id === rule.id && text.slice(m.index - 40, m.index + 60).includes(a.text));
-      if (!allowed) fail("claims", page, `${rule.why}: "...${text.slice(Math.max(0, m.index - 30), m.index + 40).trim()}..."`);
+    for (const m of claimText.matchAll(new RegExp(rule.pattern, "gi"))) {
+      const allowed = claims.allow.some((a) => a.id === rule.id && claimText.slice(m.index - 40, m.index + 60).includes(a.text));
+      if (!allowed) fail("claims", page, `${rule.why}: "...${claimText.slice(Math.max(0, m.index - 30), m.index + 40).trim()}..."`);
     }
   }
 
@@ -83,6 +93,7 @@ for (const file of pages) {
   photoSlots += slots;
   if (!reviewMode && slots) fail("photos", page, `${slots} photo placeholders left`);
   if (!reviewMode && /class="fact-pending"/.test(html)) fail("facts", page, "pending-claim marker in a launch build");
+  if (!reviewMode && /class="price price--pending"/.test(html)) fail("pricing", page, "price placeholder in a launch build");
 }
 
 // 3. Report -------------------------------------------------------------------

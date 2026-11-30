@@ -21,7 +21,7 @@ export function Header() {
             {site.phone.display}
           </a>
           <Link className="btn btn--primary btn--sm" href="/#estimate">
-            Free estimate
+            Free consultation
           </Link>
         </div>
         <details className="header__menu">

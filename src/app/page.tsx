@@ -4,7 +4,9 @@ import { home } from "../../content/pages/home";
 import { Fact, isShown } from "@/components/Fact";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { QuoteForm } from "@/components/QuoteForm";
-import { reviews, site, type FactKey } from "@/lib/content";
+import { PriceRange } from "@/components/PriceRange";
+import { ReviewSlot } from "@/components/ReviewSlot";
+import { pricing, reviews, site, type FactKey } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: { absolute: `${home.meta.title} | ${site.name.text}` },
@@ -99,6 +101,30 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <header className="section__head">
+            <p className="eyebrow">{home.lines.eyebrow}</p>
+            <h2>{home.lines.title}</h2>
+            <p>{home.lines.intro}</p>
+          </header>
+          <ul className="lines">
+            {home.lines.items.map((line) => (
+              <li key={line.name} className="line">
+                <PhotoSlot label={line.photo} className="line__photo" />
+                <p className="line__brand">
+                  <span className="fact-pending" title="Dealer status awaiting client confirmation">
+                    {line.brand}
+                  </span>
+                </p>
+                <h3>{line.name}</h3>
+                <p>{line.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--paper">
+        <div className="container">
+          <header className="section__head">
             <h2>{home.process.title}</h2>
           </header>
           <ol className="steps">
@@ -115,7 +141,57 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--paper">
+      <section className="section section--forest" id="investment">
+        <div className="container">
+          <header className="section__head section__head--row">
+            <div>
+              <p className="eyebrow eyebrow--light">{home.investment.eyebrow}</p>
+              <h2>{home.investment.title}</h2>
+              <p className="on-dark-muted">{home.investment.intro}</p>
+            </div>
+          </header>
+          <ul className="tiers">
+            {pricing.tiers.map((t) => (
+              <li key={t.key} className="tier">
+                <h3>{t.name}</h3>
+                <p className="tier__example">{t.example}</p>
+                <p className="tier__label">{home.investment.rangeLabel}</p>
+                <PriceRange from={t.from} to={t.to} placeholder={home.investment.placeholder} />
+              </li>
+            ))}
+          </ul>
+          <div className="investment__foot">
+            <div>
+              <p className="investment__basis">{home.investment.basisNote}</p>
+              <ul className="drivers">
+                {pricing.drivers.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="investment__side">
+              {isShown("financing") ? (
+                <p className="investment__financing">
+                  <Fact k="financing" field="long" />
+                </p>
+              ) : (
+                <ReviewSlot title="Financing slot">
+                  Shown only if ACM offers a financing program. Competitors such as Nordik and Canadian Choice
+                  promote financing; we leave it out until ACM confirms one.
+                </ReviewSlot>
+              )}
+              <Link className="btn btn--brass" href="#estimate">
+                {home.investment.cta}
+              </Link>
+              <Link className="text-link text-link--light" href="/pricing">
+                {home.investment.guideLink}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <header className="section__head section__head--row">
             <div>
@@ -136,7 +212,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--paper">
         <div className="container">
           <header className="section__head">
             <h2>{home.reviews.title}</h2>
@@ -159,11 +235,25 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--paper" id="estimate">
+      <section className="section" id="estimate">
         <div className="container estimate">
           <div className="estimate__text">
+            <p className="eyebrow">{home.estimate.eyebrow}</p>
             <h2>{home.estimate.title}</h2>
             <p>{home.estimate.body}</p>
+            <ol className="expect">
+              {home.estimate.expect.map((e, i) => (
+                <li key={e.name}>
+                  <span className="expect__num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3>{e.name}</h3>
+                    <p>{e.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
             <div className="estimate__contact">
               <p>Prefer to talk?</p>
               <a className="estimate__phone" href={`tel:${site.phone.tel}`}>

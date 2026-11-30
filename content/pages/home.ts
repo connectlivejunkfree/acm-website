@@ -12,7 +12,7 @@ export const home = {
     eyebrow: { fact: "since", field: "long" },
     title: "Windows and doors, installed properly by the family that stands behind them.",
     body: "Replacement windows, entry and patio doors, and basement egress windows for homes across Oshawa and Durham Region.",
-    primary: "Book a free estimate",
+    primary: "Book a free consultation",
     photo: "Hero photo needed: a finished ACM install on a Durham home, exterior, daylight",
   },
   proof: ["since", "northStar", "bbb", "wsib", "family"],
@@ -49,8 +49,33 @@ export const home = {
   why: {
     eyebrow: "Why homeowners choose us",
     title: "One family, accountable from the first measurement to the last bead of caulking.",
-    points: ["noCommission", "ownerOversees", "studToStud", "serviceWhatWeSell"],
+    points: ["noCommission", "ownerOversees", "studToStud", "warranty"],
     photo: "Photo needed: owner or installer on site",
+  },
+  lines: {
+    eyebrow: "Product lines",
+    title: "Made-to-measure products from manufacturers we know well.",
+    intro: "We help you choose the right line for the house, the budget and how long you plan to stay.",
+    items: [
+      {
+        name: "Vinyl windows and patio doors",
+        body: "Casement, awning, hung, slider, bay, bow and custom shapes in a range of colours and glass packages.",
+        brand: "North Star",
+        photo: "Photo needed: North Star bay window, finished interior",
+      },
+      {
+        name: "Steel and fibreglass entry doors",
+        body: "Entry systems with sidelites, transoms, decorative glass and hardware to suit the house.",
+        brand: "Doorplex",
+        photo: "Photo needed: Doorplex entry door with sidelites",
+      },
+      {
+        name: "Storm doors and shutters",
+        body: "Storm doors, plus interior and exterior shutters to finish the look.",
+        brand: "Everlast, Eclipse",
+        photo: "Photo needed: storm door or shutters",
+      },
+    ],
   },
   process: {
     title: "How it works",
@@ -60,6 +85,17 @@ export const home = {
       { name: "Installation", body: "Our team removes the old units, installs the new ones, seals, trims and cleans up." },
       { name: "Aftercare", body: "If something needs adjusting later, you know exactly who to call." },
     ],
+  },
+  investment: {
+    eyebrow: "Investment",
+    title: "What a project typically costs",
+    intro:
+      "Every home is different, so every quote is written for your openings. These ranges help you plan before we visit.",
+    rangeLabel: "Typical range",
+    placeholder: "Range to be confirmed by ACM",
+    basisNote: "Per project, installed, before HST. Your quote depends on:",
+    cta: "Get your exact price",
+    guideLink: "Read the full pricing guide",
   },
   projects: {
     title: "Recent work around Durham",
@@ -79,7 +115,13 @@ export const home = {
     body: "Visit the showroom to see windows and doors in person, or book a free estimate at your home.",
   },
   estimate: {
-    title: "Book a free estimate",
+    eyebrow: "Free consultation",
+    title: "Start with a conversation, not a sales pitch",
     body: "Tell us a little about the project and we will call you back to arrange a visit. This is a request, not a confirmed appointment.",
+    expect: [
+      { name: "We call you back", body: "To understand the project and set a time that suits you." },
+      { name: "We visit and measure", body: "At your home, or at the showroom by appointment if you want to see products first." },
+      { name: "You get a quote to compare", body: "We walk you through the product, installation method and options for each opening." },
+    ],
   },
 };

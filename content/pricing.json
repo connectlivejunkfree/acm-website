@@ -1,0 +1,43 @@
+{
+  "_note": "Investment ranges shown on the site. Every 'from'/'to' stays null until ACM confirms real numbers in writing; null renders as a labelled placeholder. Never estimate these. Naveen's working note (2026-11-30): ACM projects run roughly $3,000 to $78,000; client to confirm before any figure is shown.",
+  "status": "pending",
+  "basis": "per project, installed, before HST",
+  "tiers": [
+    {
+      "key": "single",
+      "name": "A single door or a few windows",
+      "example": "A new fibreglass entry door, or two or three replacement windows",
+      "from": null,
+      "to": null
+    },
+    {
+      "key": "egress",
+      "name": "Basement egress window",
+      "example": "Foundation opening, window, well and drainage",
+      "from": null,
+      "to": null
+    },
+    {
+      "key": "front",
+      "name": "Front-of-house upgrade",
+      "example": "Entry door system plus the front-facing windows, often with a bay or bow",
+      "from": null,
+      "to": null
+    },
+    {
+      "key": "whole",
+      "name": "Whole-home windows and doors",
+      "example": "Every window, plus entry and patio doors, installed as one project",
+      "from": null,
+      "to": null
+    }
+  ],
+  "drivers": [
+    "How many openings, and their size and shape",
+    "Product line, material and colour, inside and out",
+    "Installation method: full stud-to-stud or retrofit",
+    "Glass, grilles, hardware and decorative options",
+    "Interior and exterior trim, capping and finishing",
+    "For egress: foundation depth, excavation and drainage"
+  ]
+}

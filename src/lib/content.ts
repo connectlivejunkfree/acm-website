@@ -2,6 +2,7 @@ import facts from "../../content/business-facts.json";
 import site from "../../content/site.json";
 import navigation from "../../content/navigation.json";
 import reviews from "../../content/reviews.json";
+import pricing from "../../content/pricing.json";
 
 export type FactStatus = "confirmed" | "pending" | "removed";
 export type FactKey = Exclude<keyof typeof facts, "_note">;
@@ -17,4 +18,4 @@ export function getFact(key: FactKey): Fact {
 /** Preview builds show pending claims with a marker; production hides nothing but the 'removed' ones. */
 export const reviewMode = process.env.NEXT_PUBLIC_REVIEW_MODE !== "false";
 
-export { site, navigation, reviews };
+export { site, navigation, reviews, pricing };

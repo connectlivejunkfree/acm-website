@@ -9,7 +9,7 @@ export function MobileBar() {
         Call {site.phone.display}
       </a>
       <Link className="mobile-bar__quote" href="/#estimate">
-        Free estimate
+        Free consultation
       </Link>
     </div>
   );
